@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /
+
+# Served at https://smmeyer83.github.io/Credit/robots.txt.
+# Crawlers read https://smmeyer83.github.io/robots.txt from the user-site repo.
+# Add "Disallow: /Credit/" there as well. Every page also sends noindex.

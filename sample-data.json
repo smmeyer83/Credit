@@ -1,0 +1,176 @@
+{
+  "sample": true,
+  "disclaimer": "FICTIONAL SAMPLE. Not a real credit report. Creditors, amounts, addresses, and phone numbers are invented.",
+  "asOf": "2026-11-18",
+  "bureaus": [
+    {
+      "name": "Equifax",
+      "score": 714,
+      "scoreModel": "FICO Score 8",
+      "accounts": { "open": 11, "closed": 7 },
+      "totalBalance": 4280.55,
+      "negativeItems": [
+        {
+          "creditor": "Northwind Collections",
+          "type": "Collection",
+          "amount": 640,
+          "status": "Unpaid",
+          "opened": "2022-04-03",
+          "reported": "2026-10-28",
+          "firstDelinquency": "2022-01-15",
+          "dropOff": "2029-01-15"
+        },
+        {
+          "creditor": "Sample Card Bank",
+          "type": "Late payment",
+          "amount": 35,
+          "status": "30 days late",
+          "opened": "2019-06-01",
+          "reported": "2024-04-02",
+          "firstDelinquency": "2024-03-15",
+          "dropOff": "2031-03-15"
+        }
+      ],
+      "hardInquiries": [
+        { "creditor": "Harbor Auto Finance", "date": "2026-08-12" }
+      ],
+      "softInquiries": [
+        {
+          "creditor": "Fictional Card Co",
+          "date": "2026-09-02",
+          "note": "Prequalification you do not remember starting."
+        }
+      ],
+      "unfamiliar": [
+        {
+          "kind": "address",
+          "value": "900 Example Street, Apt 4, Springfield, IL 62704",
+          "note": "Never lived here."
+        },
+        {
+          "kind": "phone",
+          "value": "(555) 010-0199",
+          "note": "Not your number."
+        }
+      ]
+    },
+    {
+      "name": "Experian",
+      "accounts": { "open": 10, "closed": 8 },
+      "totalBalance": 3904.1,
+      "negativeItems": [
+        {
+          "creditor": "Metro Sample Medical",
+          "type": "Collection",
+          "amount": 218.4,
+          "status": "Disputed",
+          "opened": "2023-11-02",
+          "reported": "2026-10-30",
+          "firstDelinquency": "2023-08-01",
+          "dropOff": "2030-08-01"
+        }
+      ],
+      "hardInquiries": [
+        { "creditor": "Harbor Auto Finance", "date": "2026-08-12" },
+        { "creditor": "Example Wireless", "date": "2026-05-03" }
+      ],
+      "softInquiries": [
+        {
+          "creditor": "Paper Lantern Bank",
+          "date": "2026-07-19",
+          "note": "Account review by a bank you do not use."
+        }
+      ],
+      "unfamiliar": [
+        {
+          "kind": "name",
+          "value": "Alex Sampleton",
+          "note": "Name variation that is not yours."
+        }
+      ]
+    },
+    {
+      "name": "TransUnion",
+      "score": null,
+      "accounts": { "open": 12, "closed": 6 },
+      "totalBalance": 4510,
+      "negativeItems": [],
+      "hardInquiries": [],
+      "softInquiries": [
+        {
+          "creditor": "Cinder Lane Apartments",
+          "date": "2026-01-09",
+          "note": "Rental screen for an address you do not know."
+        }
+      ],
+      "unfamiliar": [
+        {
+          "kind": "employer",
+          "value": "Sample Widgets LLC",
+          "note": "You never worked here."
+        },
+        {
+          "kind": "address",
+          "value": "55 Fictional Ave, Shelbyville, IL 62565",
+          "note": "Previous address listed in error."
+        }
+      ]
+    }
+  ],
+  "disputes": [
+    {
+      "bureau": "Equifax",
+      "filed": "2026-09-15",
+      "reference": "EQ-FAKE-44190",
+      "expected": "2026-10-14",
+      "status": "Results posted",
+      "items": [
+        { "label": "Northwind Collections, $640 collection", "status": "Removed" },
+        { "label": "Sample Card Bank, 30-day late, March 2024", "status": "Kept" }
+      ]
+    },
+    {
+      "bureau": "Experian",
+      "filed": "2026-10-01",
+      "reference": "EX-SAMPLE-2201",
+      "expected": "2026-11-30",
+      "status": "In review",
+      "items": [
+        { "label": "Metro Sample Medical, $218.40 collection", "status": "Under dispute" }
+      ]
+    },
+    {
+      "bureau": "TransUnion",
+      "filed": "2026-10-20",
+      "expected": "2026-12-19",
+      "status": "Filed",
+      "items": [
+        { "label": "Employer Sample Widgets LLC", "status": "Under dispute" },
+        { "label": "Address 55 Fictional Ave", "status": "Under dispute" }
+      ]
+    }
+  ],
+  "phoneCalls": [
+    {
+      "who": "Equifax disputes",
+      "phone": "(888) 555-0142",
+      "reason": "Results say Northwind Collections was removed. Confirm the balance is actually gone before the next pull."
+    },
+    {
+      "who": "TransUnion fraud line",
+      "phone": "(888) 555-0177",
+      "reason": "Ask them to suppress Sample Widgets LLC and the Shelbyville address that are not yours."
+    },
+    {
+      "who": "Harbor Auto Finance",
+      "phone": "(800) 555-0133",
+      "reason": "You do not recognize the August hard pull. Ask which application it came from."
+    }
+  ],
+  "nextSteps": [
+    "In January, pull all three bureaus again and check that Equifax no longer lists Northwind Collections.",
+    "If Metro Sample Medical is still on Experian after Nov 30, escalate that dispute by phone.",
+    "Write down the TransUnion reference once they send it. The filing confirmation did not include one.",
+    "Keep the passphrase in a password manager. It is the only key to this file."
+  ]
+}

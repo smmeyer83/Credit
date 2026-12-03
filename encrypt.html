@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Encrypt report (local only)</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main class="tool">
+    <div class="tool-inner">
+      <p class="warn">Local only. This page is not included in the deployed site and is not linked from the app.</p>
+      <p class="eyebrow">Private</p>
+      <h1>Encrypt a report</h1>
+      <p class="lede">The passphrase stays in this tab. The download is the only file that gets committed.</p>
+      <div class="field">
+        <label for="passphrase">Passphrase</label>
+        <input id="passphrase" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+        <p class="hint">At least 8 characters. A sentence you do not use anywhere else is much stronger.</p>
+      </div>
+      <div class="field">
+        <label for="confirm">Confirm passphrase</label>
+        <input id="confirm" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="report-file">JSON file</label>
+        <input id="report-file" type="file" accept="application/json,.json">
+      </div>
+      <div class="field">
+        <label for="report-json">Report JSON</label>
+        <textarea id="report-json" spellcheck="false" autocapitalize="none" autocorrect="off"></textarea>
+        <p class="hint">Paste the report, or choose a file. It is checked before it is encrypted.</p>
+      </div>
+      <button type="button" class="primary" id="encrypt-button">Download data.enc.json</button>
+      <p id="tool-error" class="form-error" role="alert"></p>
+      <p id="tool-ok" class="form-ok" role="status"></p>
+    </div>
+  </main>
+  <script type="module" src="./src/encrypt-page.ts"></script>
+</body>
+</html>
