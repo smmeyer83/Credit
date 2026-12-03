@@ -20,7 +20,7 @@ The public repository is `smmeyer83/Credit` (capital C). Do not put this app in 
 | Custom domain | None |
 | Actions secrets | Do not add the passphrase. The workflow must never see it. |
 
-The workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs on every push to `main`. It tests, builds `dist/`, and deploys **only that folder**. `encrypt.html` is not part of the build.
+The workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs on every push to `main`. It tests, builds `dist/`, and deploys **only that folder**. `encrypt.html` is a second build page, served at `/Credit/encrypt.html`, and it is not linked from the app.
 
 GitHub serves `dist/` at `https://smmeyer83.github.io/Credit/`. The manifest `id`, `start_url`, and `scope` are `/Credit/`. Icons, the service worker, and `data.enc.json` are under that path too. A file named `.nojekyll` is included so Pages does not run Jekyll.
 
@@ -110,7 +110,7 @@ Put a real report at `private/report.json`. That directory is gitignored.
 npm run dev
 ```
 
-Open http://127.0.0.1:47321/Credit/encrypt.html . This page is not linked from the app and is not in `dist/`. Confirm the passphrase, paste the JSON or choose a file, and download `data.enc.json`. Replace `public/data.enc.json` with that download.
+Open http://127.0.0.1:47321/Credit/encrypt.html or https://smmeyer83.github.io/Credit/encrypt.html . This page is not linked from the app. Confirm the passphrase, paste the JSON or choose a file, and download `data.enc.json`. Replace `public/data.enc.json` with that download.
 
 ### On the command line
 
@@ -123,7 +123,7 @@ CREDIT_PASSPHRASE='a long sentence only you know' \
 
 Then `git add public/data.enc.json`, commit, and push `main`. Check `git status` before you commit and make sure the plaintext file is not staged.
 
-`npm run build` fails if `dist/` contains the plaintext sample, `encrypt.html`, or the sample passphrase.
+`npm run build` fails if `dist/` contains the plaintext sample or the sample passphrase.
 
 ## Add it from Chrome on iPhone
 
@@ -151,4 +151,4 @@ npm run build     # dist/ plus the service worker; fails if plaintext would ship
 npm run preview   # http://127.0.0.1:47322/Credit/
 ```
 
-`npm run icons` redraws the PNG icons. `npm run ui-check` needs the preview server and Chrome; it checks a wrong passphrase, the sample unlock, empty web storage, offline unlock, and that `encrypt.html` is not deployed.
+`npm run icons` redraws the PNG icons. `npm run ui-check` needs the preview server and Chrome; it checks a wrong passphrase, the sample unlock, empty web storage, offline unlock, and that `sample-data.json` is not deployed.

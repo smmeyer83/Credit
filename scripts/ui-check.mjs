@@ -93,7 +93,7 @@ try {
   const data = await page.request.get(new URL('data.enc.json', baseUrl));
   const robots = await page.request.get(new URL('robots.txt', baseUrl));
   const manifest = await page.request.get(new URL('manifest.webmanifest', baseUrl));
-  check('encrypt page not deployed', encrypt.status() === 404, String(encrypt.status()));
+  check('encrypt page deployed', encrypt.status() === 200, String(encrypt.status()));
   check('sample json not deployed', sample.status() === 404, String(sample.status()));
   check('encrypted file deployed', data.status() === 200, String(data.status()));
   check('robots', (await robots.text()).includes('Disallow'));

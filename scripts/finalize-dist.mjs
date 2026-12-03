@@ -146,7 +146,6 @@ const apis = [
 ];
 for (const path of await walk(dist)) {
   const rel = relative(dist, path).split(sep).join('/');
-  if (rel === 'encrypt.html' || rel.endsWith('/encrypt.html')) throw new Error('encrypt.html must not be deployed');
   if (rel === 'sample-data.json') throw new Error('sample-data.json must not be deployed');
   const extension = extname(path);
   if (!['.html', '.js', '.css', '.json', '.webmanifest', '.txt'].includes(extension)) continue;
@@ -175,6 +174,13 @@ for (const needle of [
 }
 if (builtHtml.includes('encrypt.html')) throw new Error('dist/index.html links to encrypt.html');
 if (/(?:\s(?:src|href)="\/assets\/)/.test(builtHtml)) throw new Error(`An asset URL is missing the ${BASE_PATH} base`);
+
+const encryptHtml = await readFile(join(dist, 'encrypt.html'), 'utf8');
+const encryptAssets = [...encryptHtml.matchAll(/\s(?:src|href)="([^"]+)"/g)].map((match) => match[1]);
+if (encryptAssets.length === 0) throw new Error('dist/encrypt.html has no assets');
+for (const url of encryptAssets) {
+  if (!url.startsWith(BASE_PATH)) throw new Error(`encrypt.html asset is outside ${BASE_PATH}: ${url}`);
+}
 
 const manifest = JSON.parse(await readFile(join(dist, 'manifest.webmanifest'), 'utf8'));
 if (manifest.start_url !== BASE_PATH || manifest.scope !== BASE_PATH || manifest.id !== BASE_PATH) {

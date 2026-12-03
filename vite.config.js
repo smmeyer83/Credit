@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 import { BASE_PATH } from './site.config.mjs';
 
-// encrypt.html is not a build input, so it is served in dev and omitted from dist/.
+// index.html and encrypt.html are both Pages entries. Dev and dist use base /Credit/.
 export default defineConfig({
   base: BASE_PATH,
   appType: 'mpa',
@@ -10,7 +10,10 @@ export default defineConfig({
     sourcemap: false,
     emptyOutDir: true,
     rollupOptions: {
-      input: resolve(import.meta.dirname, 'index.html'),
+      input: {
+        main: resolve(import.meta.dirname, 'index.html'),
+        encrypt: resolve(import.meta.dirname, 'encrypt.html'),
+      },
     },
   },
   server: {
