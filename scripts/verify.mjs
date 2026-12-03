@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { decryptString, encryptString } from '../lib/crypto.mjs';
+import { b64ToBytes, decryptString, encryptString } from '../lib/crypto.mjs';
 import { createSessionGuard } from '../lib/lock.mjs';
 import { assertValidReport } from '../lib/validate.mjs';
 import { BASE_PATH, PAGES_URL, REPO } from '../site.config.mjs';
@@ -83,30 +83,39 @@ test('sample report matches the schema rules', async () => {
   }), /score/);
 });
 
-test('shipped file decrypts only with the sample passphrase', { timeout: 180_000 }, async () => {
+test('sample fixture round-trips and the shipped file rejects the sample passphrase', { timeout: 180_000 }, async () => {
   const started = Date.now();
   const sampleText = await read('sample-data.json');
-  const envelope = JSON.parse(await read('public/data.enc.json'));
-  assert.equal(envelope.iterations, 600_000);
-  assert.equal(envelope.kdf, 'PBKDF2-SHA256');
-  assert.equal(envelope.cipher, 'AES-256-GCM');
-  const raw = JSON.stringify(envelope);
-  assert.equal(raw.includes(SAMPLE), false);
-  assert.equal(raw.includes('Northwind'), false);
-
-  const plain = await decryptString(envelope, SAMPLE);
-  assert.equal(plain, sampleText);
-
-  await assert.rejects(() => decryptString(envelope, 'wrong-passphrase'), /UNLOCK_FAILED/);
-  await assert.rejects(() => decryptString({ ...envelope, iterations: 1000 }, SAMPLE), /BAD_ENVELOPE/);
-
-  const first = await encryptString('{"ok":true}', SAMPLE);
-  const second = await encryptString('{"ok":true}', SAMPLE);
+  const first = await encryptString(sampleText, SAMPLE);
+  const second = await encryptString(sampleText, SAMPLE);
+  assert.equal(first.v, 1);
+  assert.equal(first.kdf, 'PBKDF2-SHA256');
+  assert.equal(first.cipher, 'AES-256-GCM');
+  assert.equal(first.iterations, 600_000);
+  assert.equal(b64ToBytes(first.salt).length, 16);
+  assert.equal(b64ToBytes(first.iv).length, 12);
+  assert.ok(b64ToBytes(first.ct).length >= 17);
   assert.notEqual(first.salt, second.salt);
   assert.notEqual(first.iv, second.iv);
   assert.notEqual(first.ct, second.ct);
-  assert.equal(await decryptString(first, SAMPLE), '{"ok":true}');
-  await assert.rejects(() => decryptString(first, 'nope-nope-nope'), /UNLOCK_FAILED/);
+  assert.equal(await decryptString(first, SAMPLE), sampleText);
+  await assert.rejects(() => decryptString(first, 'wrong-passphrase'), /UNLOCK_FAILED/);
+  await assert.rejects(() => decryptString({ ...first, iterations: 1000 }, SAMPLE), /BAD_ENVELOPE/);
+
+  const raw = await read('public/data.enc.json');
+  const envelope = JSON.parse(raw);
+  assert.equal(envelope.v, 1);
+  assert.equal(envelope.kdf, 'PBKDF2-SHA256');
+  assert.equal(envelope.cipher, 'AES-256-GCM');
+  assert.equal(envelope.iterations, 600_000);
+  assert.equal(typeof envelope.salt, 'string');
+  assert.equal(typeof envelope.iv, 'string');
+  assert.equal(typeof envelope.ct, 'string');
+  assert.equal(b64ToBytes(envelope.salt).length, 16);
+  assert.equal(b64ToBytes(envelope.iv).length, 12);
+  assert.ok(b64ToBytes(envelope.ct).length >= 17);
+  assert.equal(raw.includes(SAMPLE), false);
+  await assert.rejects(() => decryptString(envelope, SAMPLE), /UNLOCK_FAILED/);
   console.log(`crypto checks finished in ${Date.now() - started}ms`);
 });
 
